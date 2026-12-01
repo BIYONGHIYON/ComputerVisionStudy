@@ -1,0 +1,19 @@
+{
+  "recipe": {
+    "resolution_aug": true,
+    "broad": true,
+    "framing_aug": true
+  },
+  "checkpoint": "improvement/C/best.pt",
+  "mean": [
+    0.17929602259123845,
+    0.17929602259123845,
+    0.17929602259123845
+  ],
+  "std": [
+    0.1831796957562265,
+    0.1831796957562265,
+    0.1831796957562265
+  ],
+  "split_sha256": "a485227c0a0efcaa39b6f75e0a83eb498f1f5089bf368d237e4490452f6e4456"
+}

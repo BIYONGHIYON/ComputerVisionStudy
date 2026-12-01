@@ -1,0 +1,29 @@
+{
+  "seed": 42,
+  "classes": [
+    "glioma_tumor",
+    "meningioma_tumor",
+    "no_tumor",
+    "pituitary_tumor"
+  ],
+  "batch_size": 32,
+  "max_epochs": 20,
+  "device": "mps",
+  "torch": "2.15.0",
+  "train_size": 2439,
+  "validation_size": 431,
+  "mean": [
+    0.17929602259123847,
+    0.17929602259123847,
+    0.17929602259123847
+  ],
+  "std": [
+    0.1831796957572022,
+    0.1831796957572022,
+    0.1831796957572022
+  ],
+  "resolution_augmentation": {
+    "probability": 0.25,
+    "intermediate_size": 96
+  }
+}

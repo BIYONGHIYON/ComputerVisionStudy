@@ -1,0 +1,31 @@
+file,true,A,B,correct_variant
+gg (456).jpg,glioma_tumor,glioma_tumor,pituitary_tumor,A
+gg (7).jpg,glioma_tumor,glioma_tumor,meningioma_tumor,A
+m (107).jpg,meningioma_tumor,meningioma_tumor,glioma_tumor,A
+m (12).jpg,meningioma_tumor,meningioma_tumor,glioma_tumor,A
+m (80).jpg,meningioma_tumor,meningioma_tumor,glioma_tumor,A
+m1(128).jpg,meningioma_tumor,meningioma_tumor,no_tumor,A
+m1(149).jpg,meningioma_tumor,meningioma_tumor,no_tumor,A
+m1(152).jpg,meningioma_tumor,meningioma_tumor,pituitary_tumor,A
+m1(158).jpg,meningioma_tumor,meningioma_tumor,glioma_tumor,A
+m1(166).jpg,meningioma_tumor,meningioma_tumor,no_tumor,A
+m1(21).jpg,meningioma_tumor,meningioma_tumor,pituitary_tumor,A
+m1(77).jpg,meningioma_tumor,meningioma_tumor,glioma_tumor,A
+m3 (18).jpg,meningioma_tumor,meningioma_tumor,pituitary_tumor,A
+p (200).jpg,pituitary_tumor,pituitary_tumor,no_tumor,A
+gg (120).jpg,glioma_tumor,meningioma_tumor,glioma_tumor,B
+gg (129).jpg,glioma_tumor,meningioma_tumor,glioma_tumor,B
+gg (157).jpg,glioma_tumor,meningioma_tumor,glioma_tumor,B
+gg (489).jpg,glioma_tumor,meningioma_tumor,glioma_tumor,B
+gg (497).jpg,glioma_tumor,meningioma_tumor,glioma_tumor,B
+gg (707).jpg,glioma_tumor,meningioma_tumor,glioma_tumor,B
+gg (760).jpg,glioma_tumor,meningioma_tumor,glioma_tumor,B
+m (138).jpg,meningioma_tumor,glioma_tumor,meningioma_tumor,B
+m1(123).jpg,meningioma_tumor,no_tumor,meningioma_tumor,B
+m1(45).jpg,meningioma_tumor,pituitary_tumor,meningioma_tumor,B
+m3 (130).jpg,meningioma_tumor,no_tumor,meningioma_tumor,B
+image(303).jpg,no_tumor,meningioma_tumor,no_tumor,B
+image(43).jpg,no_tumor,meningioma_tumor,no_tumor,B
+p (150).jpg,pituitary_tumor,meningioma_tumor,pituitary_tumor,B
+p (327).jpg,pituitary_tumor,meningioma_tumor,pituitary_tumor,B
+p (341).jpg,pituitary_tumor,meningioma_tumor,pituitary_tumor,B
