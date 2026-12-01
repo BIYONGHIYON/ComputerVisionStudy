@@ -1,0 +1,155 @@
+{
+  "note": "Post-hoc analysis of saved test predictions; not used for any modelling decision.",
+  "class_counts": {
+    "train": {
+      "glioma_tumor": 702,
+      "meningioma_tumor": 698,
+      "no_tumor": 336,
+      "pituitary_tumor": 703
+    },
+    "validation": {
+      "glioma_tumor": 124,
+      "meningioma_tumor": 124,
+      "no_tumor": 59,
+      "pituitary_tumor": 124
+    },
+    "test": {
+      "glioma_tumor": 100,
+      "meningioma_tumor": 115,
+      "no_tumor": 105,
+      "pituitary_tumor": 74
+    }
+  },
+  "image_source": {
+    "Training": {
+      "glioma_tumor": {
+        "512x512": 826,
+        "images": 826,
+        "mean_grey_level": 35.5
+      },
+      "meningioma_tumor": {
+        "512x512": 679,
+        "images": 822,
+        "mean_grey_level": 46.0
+      },
+      "no_tumor": {
+        "512x512": 5,
+        "images": 395,
+        "mean_grey_level": 59.2
+      },
+      "pituitary_tumor": {
+        "512x512": 799,
+        "images": 827,
+        "mean_grey_level": 49.4
+      }
+    },
+    "Testing": {
+      "glioma_tumor": {
+        "512x512": 18,
+        "images": 100,
+        "mean_grey_level": 61.7
+      },
+      "meningioma_tumor": {
+        "512x512": 0,
+        "images": 115,
+        "mean_grey_level": 73.4
+      },
+      "no_tumor": {
+        "512x512": 0,
+        "images": 105,
+        "mean_grey_level": 55.7
+      },
+      "pituitary_tumor": {
+        "512x512": 14,
+        "images": 74,
+        "mean_grey_level": 62.4
+      }
+    }
+  },
+  "test_accuracy_by_source": {
+    "glioma_tumor": {
+      "512x512_correct": [
+        17,
+        18
+      ],
+      "other_correct": [
+        7,
+        82
+      ],
+      "other_predicted_no_tumor": 44
+    },
+    "meningioma_tumor": {
+      "512x512_correct": [
+        0,
+        0
+      ],
+      "other_correct": [
+        103,
+        115
+      ],
+      "other_predicted_no_tumor": 11
+    },
+    "no_tumor": {
+      "512x512_correct": [
+        0,
+        0
+      ],
+      "other_correct": [
+        101,
+        105
+      ],
+      "other_predicted_no_tumor": 101
+    },
+    "pituitary_tumor": {
+      "512x512_correct": [
+        8,
+        14
+      ],
+      "other_correct": [
+        37,
+        60
+      ],
+      "other_predicted_no_tumor": 17
+    }
+  },
+  "test_true_counts": {
+    "glioma_tumor": 100,
+    "meningioma_tumor": 115,
+    "no_tumor": 105,
+    "pituitary_tumor": 74
+  },
+  "test_predicted_counts": {
+    "glioma_tumor": 27,
+    "meningioma_tumor": 147,
+    "no_tumor": 173,
+    "pituitary_tumor": 47
+  },
+  "test_error_types": {
+    "glioma_tumor -> no_tumor": 44,
+    "glioma_tumor -> meningioma_tumor": 31,
+    "pituitary_tumor -> no_tumor": 17,
+    "meningioma_tumor -> no_tumor": 11,
+    "pituitary_tumor -> meningioma_tumor": 9,
+    "no_tumor -> meningioma_tumor": 4,
+    "pituitary_tumor -> glioma_tumor": 3,
+    "glioma_tumor -> pituitary_tumor": 1,
+    "meningioma_tumor -> pituitary_tumor": 1
+  },
+  "test_files_identical_to_training": {
+    "no_tumor": 88
+  },
+  "test_accuracy_subsets": {
+    "all_test_images": [
+      273,
+      394
+    ],
+    "excluding_files_identical_to_training": [
+      189,
+      306
+    ],
+    "unique_test_files": [
+      221,
+      314
+    ]
+  }
+}

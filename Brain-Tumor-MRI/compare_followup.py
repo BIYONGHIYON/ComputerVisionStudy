@@ -81,23 +81,29 @@ def evaluate_winner(device):
     training, _ = split()
     augmentation_figure(base.load_images(training[:1])[0], OUTPUT / f"{winner}_augmentation.png")
     mistakes = defaultdict(list)
-    for (path, label), predicted in zip(test, scores.argmax(1)):
+    for (path, label), probabilities in zip(test, scores):
+        predicted = int(probabilities.argmax())
         if predicted != label:
-            mistakes[label].append((path, label, predicted))
-    # Up to three distinct images per true class; Testing contains byte-identical copies.
-    seen, sample = set(), []
-    for group in mistakes.values():
-        taken = 0
-        for entry in group:
-            digest = base.file_hash(entry[0])
-            if digest not in seen and taken < 3:
-                seen.add(digest)
-                sample.append(entry)
-                taken += 1
+            mistakes[label, predicted].append((path, label, predicted, probabilities[predicted]))
+    # Twelve distinct images (Testing contains byte-identical copies), drawn in turn from each
+    # (true, predicted) pair in order of frequency: every error type appears once and the most
+    # frequent types fill the remaining panels.
+    queues = sorted(mistakes.values(), key=len, reverse=True)
+    seen, chosen = set(), [[] for _ in queues]
+    while sum(map(len, chosen)) < 12 and any(queues):
+        for queue, picked in zip(queues, chosen):
+            while queue and sum(map(len, chosen)) < 12:
+                entry = queue.pop(0)
+                digest = base.file_hash(entry[0])
+                if digest not in seen:
+                    seen.add(digest)
+                    picked.append(entry)
+                    break
     panels = []
-    for path, label, predicted in sample:
+    for path, label, predicted, confidence in (entry for picked in chosen for entry in picked):
         with Image.open(path) as image:
-            panels.append((f"True: {base.CLASSES[label]}\nPred: {base.CLASSES[predicted]}",
+            panels.append((f"True: {base.CLASSES[label]}\n"
+                           f"Pred: {base.CLASSES[predicted]} ({confidence:.2f})",
                            image.convert("RGB").resize((128, 128), base.RESAMPLE)))
     base.image_grid(panels, OUTPUT / f"{winner}_misses.png")
     print(f"Test {winner}: accuracy={metrics['accuracy']:.4f}, macro F1={metrics['macro']['f1']:.4f}")

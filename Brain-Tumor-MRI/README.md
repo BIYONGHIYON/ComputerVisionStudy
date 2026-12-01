@@ -2,7 +2,7 @@
 
 교수자가 제공한 뇌 MRI 데이터를 신경교종, 수막종, 종양 없음, 뇌하수체 종양의 4개 클래스로 분류한다. 과제 명세에 따라 합성곱층 12개와 완전연결층 2개로 구성한 14층 CNN을 사용한다.
 
-후보 A·B·C를 검증 정확도로 비교해 C를 선정했으며, 최종 테스트 모델은 C다. 결과는 [실험 보고서](improvement/RESULTS.md), 설계 근거는 [실험 설계](improvement/RESEARCH.md), 기준 모델 A·B의 비교는 [기준 실험 보고서](results/REPORT.md)에 있다.
+후보 A·B·C를 검증 정확도로 비교해 C를 선정했으며, 최종 테스트 모델은 C다. **과제 보고서는 [REPORT.md](REPORT.md)** 하나에 데이터 탐색부터 테스트 평가, 검증–테스트 격차 분석까지 정리했다. 세부 자료로 [후보별 검증·테스트 결과](improvement/RESULTS.md), [실험 설계](improvement/RESEARCH.md), [기준 모델 A·B 비교](results/REPORT.md)가 있다.
 
 | 모델 | 검증 정확도 | 테스트 정확도 | 테스트 macro-F1 |
 |---|---:|---:|---:|
@@ -56,6 +56,7 @@ python plot_results.py                   # A, B 학습 곡선
 python improve.py --device mps           # C 학습, 검증 정확도로 모델 선정
 python compare_followup.py --device mps  # 선정 모델의 테스트 평가 (예측을 저장하고 다시 실행하면 재사용)
 python improvement_report.py             # improvement/RESULTS.md와 그림 생성
+python report_analysis.py                # 클래스 분포 그림, 저장된 테스트 예측의 격차 분석
 ```
 
 `python improve.py --predict 이미지.jpg`는 선정 모델로 MRI 한 장의 클래스별 확률을 출력한다.
@@ -64,11 +65,13 @@ python improvement_report.py             # improvement/RESULTS.md와 그림 생�
 
 | 결과 파일 | 내용 |
 |---|---|
+| `REPORT.md` | 과제 보고서 (통합본) |
 | `results/A/`, `results/B/` | A·B의 epoch별 기록, 검증 지표와 예측 |
 | `results/comparison.json` | A·B 검증 지표, 선정 모델, 각 모델만 맞힌 이미지 수 |
-| `results/*.png` | 증강 예시, 학습 곡선, 검증 예측 비교 |
+| `results/*.png` | 클래스 분포, 증강 예시, 학습 곡선, 검증 예측 비교 |
 | `improvement/C/` | C의 epoch별 기록, 검증·테스트 예측과 지표 |
 | `improvement/selection.json`, `improvement/comparison.json` | 후보별 검증 지표, 선정 모델, 테스트 지표 |
-| `improvement/*.png` | C의 증강 예시, 학습 곡선, 혼동 행렬, 테스트 오분류 예시 |
+| `improvement/*.png` | C의 증강 예시, 학습 곡선, 혼동 행렬, 테스트 오분류 예시, 학습·테스트 영상 비교 |
+| `improvement/test_analysis.json` | 저장된 테스트 예측의 사후 분석 (출처별 정답률, 중복 파일) |
 
 체크포인트(`*.pt`)와 실행 로그(`*.log`)는 로컬 실행 시 생성되며 저장소에는 포함하지 않는다.
